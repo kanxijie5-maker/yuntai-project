@@ -1,0 +1,14 @@
+; S4-S7 应用槽。向量和板型标记的位置由发布工具再次核验。
+LR_IROM1 0x08010000 0x70000 {
+    ER_VECT 0x08010000 0x200 { startup.o (RESET, +First) }
+    ER_TAG 0x08010200 FIXED 0x08 { main.o (IMAGE_TAG, +First) }
+    ER_IROM1 0x08010208 FIXED 0x6FDF8 {
+        *(InRoot$$Sections)
+        .ANY (+RO)
+    }
+    RW_IRAM1 0x20000000 0xA000 {
+        .ANY (+RW +ZI)
+    }
+    ARM_LIB_STACK 0x2000A000 EMPTY 0x2000 {}
+    BOOT_MAILBOX 0x2000C000 EMPTY 4 {}
+}

@@ -1,0 +1,13 @@
+; 驻留引导跳转到应用向量表，末尾两个校准页不参与更新。
+LR_IROM1 0x08008000 0x37000 {
+    ER_VECT 0x08008000 0x200 { startup.o (RESET, +First) }
+    ER_TAG 0x08008200 FIXED 0x08 { main.o (IMAGE_TAG, +First) }
+    ER_IROM1 0x08008208 FIXED 0x36DF8 {
+        *(InRoot$$Sections)
+        .ANY (+RO)
+    }
+    RW_IRAM1 0x20000000 0xA000 {
+        .ANY (+RW +ZI)
+    }
+    ARM_LIB_STACK 0x2000A000 EMPTY 0x2000 {}
+}
